@@ -17,7 +17,9 @@ jobs:
         run: |
           mkdir -p /tmp/jasur-ai
           unzip -q 'JASUR_AI_starter(1).zip' -d /tmp/jasur-ai
-          cp -R /tmp/jasur-ai/jasur_ai_starter/. .
+          PROJECT_DIR="$(find /tmp/jasur-ai -type f -name package.json -print -quit | xargs -r dirname)"
+if [ -z "$PROJECT_DIR" ]; then echo "package.json topilmadi"; exit 1; fi
+cp -R "$PROJECT_DIR"/. .
           rm -f 'JASUR_AI_starter(1).zip'
 
       - name: Commit extracted files
